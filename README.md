@@ -47,7 +47,7 @@ Koneksi **Login dengan Meta** yang sudah ada adalah koneksi akun Instagram profe
 
 Buka fitur melalui menu **Content Planner** atau kunjungi http://localhost:3000/content-planner.
 
-- Impor beberapa foto feed lama sekaligus (maksimal 15 foto per impor, 1,5 MB per foto).
+- Impor beberapa foto feed lama sekaligus (maksimal 15 foto per impor, 8 MB per foto sebelum kompresi).
 - Tambahkan konten baru beserta format, tanggal, jam, dan status.
 - Susun ulang grid feed dengan drag & drop di desktop atau tombol panah di HP.
 - Lihat simulasi feed desktop dan mobile.
