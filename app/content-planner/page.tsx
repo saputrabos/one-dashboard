@@ -1,7 +1,7 @@
 "use client";
 
 // Ini untuk membuat halaman Content Planner dan Feed Stylist.
-import { ChangeEvent, DragEvent, useEffect, useMemo, useState } from "react";
+import { type ChangeEvent, type DragEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -11,7 +11,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  GripVertical,
   ImagePlus,
   Instagram,
   Lightbulb,
@@ -160,17 +159,8 @@ export default function ContentPlannerPage() {
     }
   }, [posts, style, loaded]);
 
-  const orderedPosts = useMemo(() => {
-    return [...posts].sort((a, b) => {
-      if (style === "organized") {
-        const dateCompare = (a.date || "9999-12-31").localeCompare(
-          b.date || "9999-12-31"
-        );
-        return dateCompare || a.time.localeCompare(b.time);
-      }
-      return 0;
-    });
-  }, [posts, style]);
+  // Urutan feed selalu mengikuti susunan manual pengguna, apa pun gaya yang dipilih.
+  const orderedPosts = posts;
 
   const scheduledPosts = posts.filter((post) => post.status === "scheduled").length;
   const publishedPosts = posts.filter((post) => post.status === "published").length;
