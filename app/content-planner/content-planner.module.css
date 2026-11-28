@@ -118,3 +118,10 @@
 .cancelButton{border:1px solid #e3e8ef;background:#fff;color:#718096;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:650;cursor:pointer}
 @media(max-width:1000px){.workspace{grid-template-columns:1fr}.sideColumn{display:grid;grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.page{padding:18px 12px}.header{align-items:flex-start;flex-direction:column}.header>.primaryButton{width:100%}.heading h1{font-size:21px}.subheading{font-size:10px;line-height:1.5}.stats{gap:8px}.stats article{padding:12px}.stats article strong{font-size:21px}.stats article small{font-size:8px}.feedPanel{padding:13px}.panelHeader{align-items:flex-start;flex-direction:column}.panelHeader h2{font-size:14px}.viewSwitch{width:100%}.viewSwitch button{flex:1;justify-content:center}.styleSwitch{gap:6px}.styleSwitch button{padding:9px 7px;gap:7px}.styleSwitch strong{font-size:10px}.styleSwitch small{font-size:8px}.previewOuter{padding:8px;min-height:190px}.desktopPreview{width:100%}.phonePreview{width:min(100%,300px)}.sideColumn{grid-template-columns:1fr}.listPanel{padding:13px}.listPanel .panelHeader{flex-direction:row;align-items:center}.listPanel .panelHeader .secondaryButton{font-size:9px;padding:9px}.postRow{gap:8px}.postRow>img{width:40px;height:40px}.postDetails strong{font-size:9px}.postDetails span{font-size:8px}.postRow select{max-width:92px;padding:6px 3px;font-size:8px}.rowActions{gap:2px}.rowActions button{width:25px;height:27px}.footerNote{flex-direction:column;line-height:1.5}.formGrid{grid-template-columns:1fr 1fr}.modal{padding:16px}.modalActions>*{flex:1}}
+
+/* Ini untuk tombol impor banyak foto feed lama. */
+.importRow{display:flex;align-items:center;gap:10px;margin:-4px 0 13px}
+.bulkImport{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #dce7ff;background:#f4f8ff;color:#3978ed;border-radius:7px;font-size:9px;font-weight:700;cursor:pointer}
+.bulkImport input{display:none}
+.importRow>span{font-size:8px;color:#9aa4b3}
+@media(max-width:650px){.importRow{align-items:flex-start;flex-direction:column;gap:6px}}
