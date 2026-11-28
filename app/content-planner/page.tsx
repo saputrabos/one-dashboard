@@ -240,7 +240,7 @@ export default function ContentPlannerPage() {
       }));
       return {
         id: buatId(),
-        title: file.name.replace(/\\.[^.]+$/, ""),
+        title: file.name.replace(/\.[^.]+$/, ""),
         image: dataUrl,
         date: "",
         time: "19:00",
