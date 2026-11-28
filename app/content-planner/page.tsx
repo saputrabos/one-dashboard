@@ -59,6 +59,23 @@ function buatId() {
     : String(Date.now()) + Math.random().toString(16).slice(2);
 }
 
+// Ini untuk mengecilkan gambar sebelum disimpan agar penyimpanan browser lebih hemat.
+async function kompresGambar(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) {
+    bitmap.close();
+    throw new Error("Browser tidak dapat memproses gambar.");
+  }
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL("image/jpeg", 0.72);
+}
+
 // Ini untuk membaca warna rata-rata gambar sebagai dasar rekomendasi visual.
 function bacaWarnaGambar(src: string): Promise<string> {
   return new Promise((resolve) => {
@@ -227,17 +244,12 @@ export default function ContentPlannerPage() {
       .filter((file) => file.type.startsWith("image/") && file.size <= 1.5 * 1024 * 1024)
       .slice(0, 15);
     if (!valid.length) {
-      setMessage("Pilih maksimal 15 foto, masing-masing berukuran maksimal 1,5 MB.");
+      setMessage("Pilih maksimal 15 foto, masing-masing maksimal 8 MB sebelum dikompres.");
       event.target.value = "";
       return;
     }
     const imported = await Promise.all(valid.map(async (file) => {
-      const dataUrl = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => reject(new Error("Foto gagal dibaca."));
-        reader.readAsDataURL(file);
-      }));
+      const dataUrl = await kompresGambar(file);
       return {
         id: buatId(),
         title: file.name.replace(/\.[^.]+$/, ""),
@@ -262,20 +274,20 @@ export default function ContentPlannerPage() {
       setMessage("Pilih file gambar seperti JPG, PNG, atau WebP.");
       return;
     }
-    if (file.size > 1.5 * 1024 * 1024) {
-      setMessage("Ukuran foto maksimal 1,5 MB per gambar agar penyimpanan browser tetap aman.");
+    if (file.size > 8 * 1024 * 1024) {
+      setMessage("Ukuran foto maksimal 8 MB sebelum dikompres.");
       event.target.value = "";
       return;
     }
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const result = String(reader.result || "");
+    try {
+      const result = await kompresGambar(file);
       setImage(result);
       setImageName(file.name);
       const color = await bacaWarnaGambar(result);
       setPendingColor(color);
-    };
-    reader.readAsDataURL(file);
+    } catch {
+      setMessage("Foto tidak dapat diproses oleh browser ini.");
+    }
   }
 
   const [pendingColor, setPendingColor] = useState("#d9dce3");
@@ -549,7 +561,7 @@ export default function ContentPlannerPage() {
           <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="add-content-title">
             <div className={styles.modalHeader}><div><p className={styles.eyebrow}>CONTENT STUDIO</p><h2 id="add-content-title">Tambah konten ke feed</h2></div><button onClick={() => setShowForm(false)} aria-label="Tutup"><X size={20}/></button></div>
             <label className={styles.uploadBox}>
-              {image ? <img src={image} alt="Preview upload"/> : <><ImagePlus size={27}/><strong>Pilih foto dari perangkat</strong><span>JPG, PNG, WebP · Maksimal 1,5 MB</span></>}
+              {image ? <img src={image} alt="Preview upload"/> : <><ImagePlus size={27}/><strong>Pilih foto dari perangkat</strong><span>JPG, PNG, WebP · Maksimal 8 MB, otomatis dikompres</span></>}
               <input type="file" accept="image/*" onChange={handleImage}/>
             </label>
             {imageName && <p className={styles.fileName}><Check size={14}/>{imageName}</p>}
