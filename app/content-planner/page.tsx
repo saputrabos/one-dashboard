@@ -220,6 +220,40 @@ export default function ContentPlannerPage() {
     return posts.filter((post) => post.date === key).length;
   };
 
+  // Ini untuk mengimpor beberapa foto feed lama sekaligus sebagai postingan yang sudah dipublikasikan.
+  async function handleBulkImages(event: ChangeEvent<HTMLInputElement>) {
+    const selected = Array.from(event.target.files ?? []);
+    const valid = selected
+      .filter((file) => file.type.startsWith("image/") && file.size <= 1.5 * 1024 * 1024)
+      .slice(0, 15);
+    if (!valid.length) {
+      setMessage("Pilih maksimal 15 foto, masing-masing berukuran maksimal 1,5 MB.");
+      event.target.value = "";
+      return;
+    }
+    const imported = await Promise.all(valid.map(async (file) => {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Foto gagal dibaca."));
+        reader.readAsDataURL(file);
+      }));
+      return {
+        id: buatId(),
+        title: file.name.replace(/\\.[^.]+$/, ""),
+        image: dataUrl,
+        date: "",
+        time: "19:00",
+        format: "Foto" as const,
+        status: "published" as const,
+        color: await bacaWarnaGambar(dataUrl),
+      };
+    }));
+    setPosts((current) => [...current, ...imported]);
+    setMessage(imported.length + " foto feed berhasil diimpor. Susun ulang dengan drag & drop.");
+    event.target.value = "";
+  }
+
   // Ini untuk membaca foto yang dipilih dan membatasi ukuran file.
   async function handleImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -393,6 +427,14 @@ export default function ContentPlannerPage() {
             <button className={style === "natural" ? styles.activeStyle : ""} onClick={() => setStyle("natural")}>
               <Sparkles size={17}/><span><strong>Natural</strong><small>Bebas & organik</small></span>
             </button>
+          </div>
+
+          <div className={styles.importRow}>
+            <label className={styles.bulkImport}>
+              <Upload size={15}/> Import foto feed lama
+              <input type="file" accept="image/*" multiple onChange={handleBulkImages}/>
+            </label>
+            <span>Impor hingga 15 foto sekaligus · 1,5 MB per foto</span>
           </div>
 
           <div className={styles.previewOuter}>
