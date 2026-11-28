@@ -42,3 +42,17 @@ Data snapshot disimpan dalam SQLite pada `backend/followers.db`. File database l
 ## Catatan autentikasi
 
 Koneksi **Login dengan Meta** yang sudah ada adalah koneksi akun Instagram profesional, bukan autentikasi pengguna untuk masuk ke One Dashboard. Autentikasi pengguna aplikasi dan pembatasan akses per pengguna perlu dibuat terpisah sebelum aplikasi dipublikasikan untuk banyak pengguna.
+
+## Content Planner & Feed Stylist
+
+Buka fitur melalui menu **Content Planner** atau kunjungi http://localhost:3000/content-planner.
+
+- Impor beberapa foto feed lama sekaligus (maksimal 15 foto per impor, 1,5 MB per foto).
+- Tambahkan konten baru beserta format, tanggal, jam, dan status.
+- Susun ulang grid feed dengan drag & drop di desktop atau tombol panah di HP.
+- Lihat simulasi feed desktop dan mobile.
+- Pilih gaya Organized atau Natural untuk mendapatkan arahan visual.
+- Kalender menandai tanggal yang memiliki rencana konten.
+- Susunan dan foto disimpan otomatis di localStorage browser yang sedang digunakan.
+
+**Batasan versi awal:** foto feed diimpor manual; belum ada sinkronisasi feed live dari Instagram, penerbitan otomatis, atau analisis menggunakan model AI eksternal. Skor visual saat ini merupakan heuristik lokal dari warna rata-rata foto, bukan penilaian AI berbasis model.
