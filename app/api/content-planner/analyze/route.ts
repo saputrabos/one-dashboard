@@ -136,7 +136,9 @@ export async function POST(request: Request) {
   const prompt = [
     `Evaluasi ${input.posts.length} materi Instagram untuk gaya feed ${input.style}.`,
     "Nilai kualitas visual keseluruhan secara konstruktif berdasarkan foto yang diberikan, keselarasan palet, variasi, komposisi, keterbacaan subjek, dan kesesuaian antar materi.",
-    "Berikan rekomendasi yang spesifik dan dapat dilakukan. Usulkan 3 ide caption singkat dalam bahasa Indonesia.",
+    "Bedakan hasil menjadi dua bagian: summary sebagai Penilaian singkat, dan recommendations sebagai Saran berupa 2 sampai 5 langkah perbaikan yang spesifik dan dapat dilakukan.",
+    "Usulkan 3 ide caption singkat dalam bahasa Indonesia yang memakai pola/gaya konten Instagram yang sedang viral, seperti hook pembuka, storytelling singkat, pertanyaan interaktif, atau call to action.",
+    "Setiap ide caption harus terasa alami, relevan dengan gambar dan judul, mudah dibaca, serta berpotensi meningkatkan engagement. Jangan mengklaim bahwa caption sudah dipastikan viral.",
     "Jangan mengarang detail yang tidak tampak pada gambar. imageNotes harus satu catatan singkat untuk setiap gambar dengan urutan yang sama.",
     "overallScore harus bilangan bulat 0 sampai 100. Tanggapi dalam bahasa Indonesia.",
     `Informasi materi: ${input.posts.map((post, index) => `${index + 1}. ${post.title || "Tanpa judul"} (${post.format})`).join("; ")}`,
@@ -167,11 +169,11 @@ export async function POST(request: Request) {
               properties: {
                 overallScore: { type: "INTEGER" },
                 summary: { type: "STRING" },
-                recommendation: { type: "STRING" },
+                recommendations: { type: "ARRAY", items: { type: "STRING" } },
                 imageNotes: { type: "ARRAY", items: { type: "STRING" } },
                 captionIdeas: { type: "ARRAY", items: { type: "STRING" } },
               },
-              required: ["overallScore", "summary", "recommendation", "imageNotes", "captionIdeas"],
+              required: ["overallScore", "summary", "recommendations", "imageNotes", "captionIdeas"],
             },
           },
         }),
@@ -221,17 +223,28 @@ export async function POST(request: Request) {
     typeof analysis.overallScore !== "number" ||
     !Number.isFinite(analysis.overallScore) ||
     typeof analysis.summary !== "string" ||
-    typeof analysis.recommendation !== "string" ||
+    (!Array.isArray(analysis.recommendations) && typeof analysis.recommendation !== "string") ||
     !Array.isArray(analysis.imageNotes) ||
     !Array.isArray(analysis.captionIdeas)
   ) {
     return Response.json({ error: "Hasil evaluasi Gemini tidak lengkap. Coba lagi." }, { status: 502 });
   }
 
+  const recommendations = Array.isArray(analysis.recommendations)
+    ? analysis.recommendations.filter((item): item is string => typeof item === "string").slice(0, 5)
+    : typeof analysis.recommendation === "string"
+      ? analysis.recommendation
+          .split(/\n+|(?<=[.!?])\s+/)
+          .map((item) => item.replace(/^\s*(?:[-*•]\s*)/, "").trim())
+          .filter(Boolean)
+          .slice(0, 5)
+      : [];
+
   return Response.json({
     overallScore: Math.max(0, Math.min(100, Math.round(analysis.overallScore))),
     summary: analysis.summary.slice(0, 1000),
-    recommendation: analysis.recommendation.slice(0, 1500),
+    recommendation: typeof analysis.recommendation === "string" ? analysis.recommendation.slice(0, 1500) : recommendations.join("\n"),
+    recommendations,
     imageNotes: analysis.imageNotes.filter((note): note is string => typeof note === "string").slice(0, MAX_IMAGES),
     captionIdeas: analysis.captionIdeas.filter((idea): idea is string => typeof idea === "string").slice(0, 3),
   });

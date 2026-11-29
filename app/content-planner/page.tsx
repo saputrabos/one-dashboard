@@ -46,6 +46,7 @@ type FeedAnalysis = {
   overallScore: number;
   summary: string;
   recommendation: string;
+  recommendations: string[];
   imageNotes: string[];
   captionIdeas: string[];
 };
@@ -655,13 +656,29 @@ export default function ContentPlannerPage() {
             <div className={styles.aiTitle}><div><WandSparkles size={18}/></div><span><strong>AI Feed Stylist</strong><small>Rekomendasi visual awal</small></span></div>
             <div className={styles.scoreRow}><span>Skor evaluasi Gemini</span><strong>{analysis ? analysis.overallScore + "/100" : "—"}</strong></div>
             <div className={styles.scoreTrack}><span style={{ width: (analysis?.overallScore ?? 0) + "%" }}/></div>
-            <p className={styles.aiSummary} aria-live="polite">
-              {analysis?.summary ?? "Jalankan analisis untuk mendapatkan evaluasi visual dari foto feed kamu."}
-            </p>
-            <div className={styles.tipBox}>
-              <Lightbulb size={17}/>
-              <p>{analysis?.recommendation ?? "Gemini akan memberikan saran perbaikan visual dan ide konten."}</p>
-            </div>
+            {analysis ? (
+              <div className={styles.analysisSection} aria-live="polite">
+                <strong>Penilaian</strong>
+                <p className={styles.aiSummary}>{analysis.summary}</p>
+              </div>
+            ) : (
+              <p className={styles.aiSummary}>
+                Jalankan analisis untuk mendapatkan evaluasi visual dari foto feed kamu.
+              </p>
+            )}
+            {analysis ? (
+              <div className={styles.analysisSection}>
+                <strong>Saran</strong>
+                <ul>{(analysis.recommendations?.length ? analysis.recommendations : [analysis.recommendation]).map((item, index) => (
+                  <li key={`${index}-${item}`}>{item}</li>
+                ))}</ul>
+              </div>
+            ) : (
+              <div className={styles.tipBox}>
+                <Lightbulb size={17}/>
+                <p>Gemini akan memberikan saran perbaikan visual dan ide konten.</p>
+              </div>
+            )}
             <button className={styles.aiButton} onClick={jalankanAnalisis} disabled={analyzing || posts.length === 0}>
               <Sparkles size={16}/>{analyzing ? "Menganalisis dengan Gemini..." : "Analisis & beri rekomendasi"}
             </button>

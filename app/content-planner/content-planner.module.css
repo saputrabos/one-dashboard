@@ -75,6 +75,9 @@
 .aiButton{width:100%;margin-top:12px;padding:10px;font-size:10px;background:#7657d5}
 .aiButton:disabled{opacity:.45;cursor:not-allowed}
 .disclaimer{display:block;margin-top:9px;color:#a0aaba;font-size:8px;line-height:1.5}
+.analysisSection{margin-top:12px;padding-top:11px;border-top:1px solid #edf0f5}
+.analysisSection strong{display:block;font-size:10px;color:#34435d;margin-bottom:7px}
+.analysisSection ul,.analysisList ul{display:flex;flex-direction:column;gap:6px;margin:0;padding-left:17px;color:#65738a;font-size:9px;line-height:1.55}
 .calendarHeader{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .calendarHeader h3{font-size:13px;margin:0}
 .monthNav{display:flex;gap:4px}
@@ -138,7 +141,8 @@
 [data-theme="dark"] .page :is(.styleSwitch .activeStyle,.emptyFeed button,.bulkImport){background:#1c2b45;border-color:#344d74;color:#a9c5ff}
 [data-theme="dark"] .page :is(.notice,.tipBox){background:#30291c;border-color:#56452a;color:#e9c779}
 [data-theme="dark"] .page .tipBox p{color:#e1c98e}
-[data-theme="dark"] .page :is(.profileBar,.analysisList,.postRow,.feedFooter,.calendarPanel){border-color:#2a374c}
+[data-theme="dark"] .page :is(.profileBar,.analysisList,.analysisSection,.postRow,.feedFooter,.calendarPanel){border-color:#2a374c}
+[data-theme="dark"] .page :is(.analysisSection strong,.analysisSection ul,.analysisList strong,.analysisList ul){color:#d4dceb}
 [data-theme="dark"] .page :is(.feedTile,.emptyFeed){background:#1b273b}
 [data-theme="dark"] .page .phonePreview{border-color:#080d17}
 [data-theme="dark"] .page .previewOuter{border-color:#2a374c}
