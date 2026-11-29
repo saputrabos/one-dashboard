@@ -51,8 +51,10 @@ Buka fitur melalui menu **Content Planner** atau kunjungi http://localhost:3000/
 - Tambahkan konten baru beserta format, tanggal, jam, dan status.
 - Susun ulang grid feed dengan drag & drop di desktop atau tombol panah di HP.
 - Lihat simulasi feed desktop dan mobile.
-- Pilih gaya Organized atau Natural untuk mendapatkan arahan visual.
-- Kalender menandai tanggal yang memiliki rencana konten.
-- Susunan dan foto disimpan otomatis di localStorage browser yang sedang digunakan.
+- Pilih gaya Organized atau Natural dan minta evaluasi visual, catatan per foto, serta ide caption dari Google Gemini `gemini-2.5-flash`.
+- Kalender menandai konten terjadwal; tanggal dan jam terjadwal harus di masa depan.
+- Susunan, gaya, dan foto disimpan otomatis di IndexedDB browser. Data lama di localStorage dimigrasikan saat fitur dibuka.
 
-**Batasan versi awal:** foto feed diimpor manual; belum ada sinkronisasi feed live dari Instagram, penerbitan otomatis, atau analisis menggunakan model AI eksternal. Skor visual saat ini merupakan heuristik lokal dari warna rata-rata foto, bukan penilaian AI berbasis model.
+Untuk mengaktifkan AI, salin `.env.example` menjadi `.env.local`, isi `GEMINI_API_KEY` dengan API key baru yang sudah dirotasi, lalu mulai ulang server Next.js. Jangan gunakan awalan `NEXT_PUBLIC_` untuk key ini. Analisis mengirimkan maksimal 8 foto yang dikompres ke Google Gemini.
+
+**Batasan:** fitur ini adalah planner lokal pada browser/perangkat tersebut; data belum disinkronkan antar pengguna/perangkat. Kalender mengatur rencana saja dan tidak menerbitkan posting secara otomatis. Penerbitan/sinkronisasi Instagram memerlukan konfigurasi akun profesional, izin Meta API, serta autentikasi pengguna aplikasi.
