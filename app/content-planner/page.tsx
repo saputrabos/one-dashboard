@@ -244,30 +244,41 @@ export default function ContentPlannerPage() {
   // Ini untuk mengimpor beberapa foto feed lama sekaligus sebagai postingan yang sudah dipublikasikan.
   async function handleBulkImages(event: ChangeEvent<HTMLInputElement>) {
     const selected = Array.from(event.target.files ?? []);
+    const tooLarge = selected.filter((file) => file.size > 8 * 1024 * 1024);
     const valid = selected
-      .filter((file) => file.type.startsWith("image/") && file.size <= 1.5 * 1024 * 1024)
+      .filter((file) => file.type.startsWith("image/") && file.size <= 8 * 1024 * 1024)
       .slice(0, 15);
+
+    if (tooLarge.length) {
+      setMessage("Beberapa foto dilewati karena ukurannya lebih dari 8 MB.");
+    }
     if (!valid.length) {
-      setMessage("Pilih maksimal 15 foto, masing-masing maksimal 8 MB sebelum dikompres.");
+      setMessage("Pilih foto JPG, PNG, atau WebP maksimal 8 MB per foto.");
       event.target.value = "";
       return;
     }
-    const imported = await Promise.all(valid.map(async (file) => {
-      const dataUrl = await kompresGambar(file);
-      return {
-        id: buatId(),
-        title: file.name.replace(/\.[^.]+$/, ""),
-        image: dataUrl,
-        date: "",
-        time: "19:00",
-        format: "Foto" as const,
-        status: "published" as const,
-        color: await bacaWarnaGambar(dataUrl),
-      };
-    }));
-    setPosts((current) => [...current, ...imported]);
-    setMessage(imported.length + " foto feed berhasil diimpor. Susun ulang dengan drag & drop.");
-    event.target.value = "";
+
+    try {
+      const imported = await Promise.all(valid.map(async (file) => {
+        const dataUrl = await kompresGambar(file);
+        return {
+          id: buatId(),
+          title: file.name.replace(/\\.[^.]+$/, ""),
+          image: dataUrl,
+          date: "",
+          time: "19:00",
+          format: "Foto" as const,
+          status: "published" as const,
+          color: await bacaWarnaGambar(dataUrl),
+        };
+      }));
+      setPosts((current) => [...current, ...imported]);
+      setMessage(imported.length + " foto berhasil diimpor. Susun ulang dengan drag & drop.");
+    } catch {
+      setMessage("Foto gagal diproses. Coba unggah foto JPG, PNG, atau WebP.");
+    } finally {
+      event.target.value = "";
+    }
   }
 
   // Ini untuk membaca foto yang dipilih dan membatasi ukuran file.
@@ -450,7 +461,7 @@ export default function ContentPlannerPage() {
               <Upload size={15}/> Import foto feed lama
               <input type="file" accept="image/*" multiple onChange={handleBulkImages}/>
             </label>
-            <span>Impor hingga 15 foto sekaligus · 1,5 MB per foto</span>
+            <span>Impor hingga 15 foto sekaligus · Maksimal 8 MB per foto</span>
           </div>
 
           <div className={styles.previewOuter}>
