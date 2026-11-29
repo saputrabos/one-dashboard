@@ -23,6 +23,7 @@ import {
 // Ini untuk mengambil ikon dari Lucide React.
 import {
   Activity,
+  Sparkles,
   Eye,
   Heart,
   MessageCircle,
@@ -818,6 +819,10 @@ export default function Dashboard() {
           <Link href="/content-planner" className="ig-menu-item"> 
             <CalendarDays size={18} />
             <span>Content Planner</span>
+          </Link>
+          <Link href="/content-planner/caption-generator" className="ig-menu-item" style={{ paddingLeft: 34, fontSize: 10 }}>
+            <Sparkles size={16} />
+            <span>Caption & Hashtag Generator</span>
           </Link>
           <Link href="/followers" className="ig-menu-item">
             <Users size={18} />
