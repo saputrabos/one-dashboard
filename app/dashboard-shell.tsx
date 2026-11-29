@@ -10,12 +10,13 @@ import {
   ChevronDown,
   LayoutDashboard,
   Menu,
+  ScanSearch,
   Sparkles,
   Users,
   X,
 } from "lucide-react";
 
-type DashboardPage = "dashboard" | "content-planner" | "caption-generator" | "followers" | "analyze" | "upload";
+type DashboardPage = "dashboard" | "content-planner" | "caption-generator" | "followers" | "profile-analyzer" | "analyze" | "upload";
 type SidebarItem = { key: string; label: string; icon: typeof Activity };
 
 type DashboardShellProps = {
@@ -203,6 +204,16 @@ export default function DashboardShell({
               ))}
             </div>
           )}
+
+          <Link
+            href="/profile-analyzer"
+            className={`ig-menu-item ${activePage === "profile-analyzer" ? "aktif" : ""}`}
+            aria-current={activePage === "profile-analyzer" ? "page" : undefined}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <ScanSearch size={18} />
+            <span>Profile Analyzer</span>
+          </Link>
 
         </nav>
 
