@@ -12,7 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ImagePlus,
-  Instagram,
+  Camera,
   Lightbulb,
   Monitor,
   Move,
@@ -391,7 +391,7 @@ export default function ContentPlannerPage() {
             <ArrowLeft size={17} /> Dashboard
           </Link>
           <div className={styles.heading}>
-            <div className={styles.headingIcon}><Instagram size={23} /></div>
+            <div className={styles.headingIcon}><Camera size={23} /></div>
             <div>
               <p className={styles.eyebrow}>ONE DASHBOARD / CONTENT STUDIO</p>
               <h1>Content Planner</h1>
@@ -452,7 +452,7 @@ export default function ContentPlannerPage() {
           <div className={styles.previewOuter}>
             <div className={view === "mobile" ? styles.phonePreview : styles.desktopPreview}>
               <div className={styles.profileBar}>
-                <div className={styles.profileAvatar}><Instagram size={20}/></div>
+                <div className={styles.profileAvatar}><Camera size={20}/></div>
                 <div><strong>@instagram_anda</strong><span>Feed preview · {posts.length} postingan</span></div>
               </div>
               <div className={styles.feedGrid}>
