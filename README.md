@@ -55,6 +55,6 @@ Buka fitur melalui menu **Content Planner** atau kunjungi http://localhost:3000/
 - Kalender menandai konten terjadwal; tanggal dan jam terjadwal harus di masa depan.
 - Susunan, gaya, dan foto disimpan otomatis di IndexedDB browser. Data lama di localStorage dimigrasikan saat fitur dibuka.
 
-Untuk mengaktifkan AI, salin `.env.example` menjadi `.env.local`, isi `GEMINI_API_KEY` dengan API key baru yang sudah dirotasi, lalu mulai ulang server Next.js. Jangan gunakan awalan `NEXT_PUBLIC_` untuk key ini. Analisis mengirimkan maksimal 8 foto yang dikompres ke Google Gemini.
+Untuk mengaktifkan AI, buat atau edit `.env.local` di root proyek dan isi `GEMINI_API_KEY` dengan API key baru yang sudah dirotasi, lalu mulai ulang server Next.js. Jangan gunakan awalan `NEXT_PUBLIC_` untuk key ini. Analisis mengirimkan maksimal 8 foto yang dikompres ke Google Gemini.
 
 **Batasan:** fitur ini adalah planner lokal pada browser/perangkat tersebut; data belum disinkronkan antar pengguna/perangkat. Kalender mengatur rencana saja dan tidak menerbitkan posting secara otomatis. Penerbitan/sinkronisasi Instagram memerlukan konfigurasi akun profesional, izin Meta API, serta autentikasi pengguna aplikasi.
