@@ -138,8 +138,8 @@
 
 .options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
   align-items: stretch;
 }
 
@@ -147,7 +147,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 25px;
+  padding: 20px;
   border: 1px solid #e7ebf2;
   border-radius: 17px;
   background: #fff;
@@ -188,6 +188,11 @@
 .excelIcon {
   color: #169b68;
   background: #eaf8f1;
+}
+
+.guestIcon {
+  color: #7657d5;
+  background: #f0edff;
 }
 
 .optionNumber {
@@ -333,10 +338,6 @@
   .options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .optionCard:last-child {
-    grid-column: 1 / -1;
-  }
 }
 
 /* Ini untuk menyesuaikan tampilan HP. */
@@ -393,3 +394,18 @@
     margin-top: 35px;
   }
 }
+
+[data-theme="dark"] .page{background:#0c1220;color:#e6ebf4}
+[data-theme="dark"] .header,[data-theme="dark"] .footer{border-color:#2a374c}
+[data-theme="dark"] .optionCard{background:#141d2e;border-color:#2a374c}
+[data-theme="dark"] .hero h1,[data-theme="dark"] .sectionHeading h2,[data-theme="dark"] .optionCard h3{color:#e6ebf4}
+[data-theme="dark"] .logo,[data-theme="dark"] .sectionHeading h2,[data-theme="dark"] .featureList{color:#d4dceb}
+[data-theme="dark"] .optionCard>p,[data-theme="dark"] .headerLabel,[data-theme="dark"] .footer,[data-theme="dark"] .inputNote{color:#a0aec0}
+[data-theme="dark"] .usernameInput{background:#10192a;border-color:#2a374c}
+[data-theme="dark"] .usernameInput input{color:#e6ebf4}
+[data-theme="dark"] .heroBadge,[data-theme="dark"] .searchIcon{background:#1c2b45;color:#a9c5ff}
+[data-theme="dark"] .instagramIcon{background:#392238}
+[data-theme="dark"] .excelIcon{background:#17382e}
+[data-theme="dark"] .guestIcon{background:#302849;color:#c5b6ff}
+[data-theme="dark"] .check{background:#17382e;color:#79d6ac}
+[data-theme="dark"] .backgroundShape{background:radial-gradient(circle,#1b2b47 0%,transparent 70%)}

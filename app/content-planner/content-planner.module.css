@@ -1,5 +1,5 @@
 /* Ini untuk mengatur tampilan Content Planner di desktop dan HP. */
-.page{min-height:100vh;background:#f5f7fb;color:#17233b;padding:30px clamp(14px,3vw,42px) 24px;font-family:Arial,Helvetica,sans-serif}
+.page{min-height:calc(100vh - 60px);background:transparent;color:#17233b;padding:0;font-family:Arial,Helvetica,sans-serif}
 .header{max-width:1440px;margin:0 auto 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .headerLeft{display:flex;flex-direction:column;gap:17px}
 .backLink{display:inline-flex;align-items:center;gap:7px;color:#718096;text-decoration:none;font-size:12px;font-weight:650;width:max-content}
@@ -120,7 +120,7 @@
 .analysisList strong{font-size:10px;color:#34435d}
 .analysisList ul{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding-left:17px;color:#65738a;font-size:9px;line-height:1.55}
 @media(max-width:1000px){.workspace{grid-template-columns:1fr}.sideColumn{display:grid;grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.page{padding:18px 12px}.header{align-items:flex-start;flex-direction:column}.header>.primaryButton{width:100%}.heading h1{font-size:21px}.subheading{font-size:10px;line-height:1.5}.stats{gap:8px}.stats article{padding:12px}.stats article strong{font-size:21px}.stats article small{font-size:8px}.feedPanel{padding:13px}.panelHeader{align-items:flex-start;flex-direction:column}.panelHeader h2{font-size:14px}.viewSwitch{width:100%}.viewSwitch button{flex:1;justify-content:center}.styleSwitch{gap:6px}.styleSwitch button{padding:9px 7px;gap:7px}.styleSwitch strong{font-size:10px}.styleSwitch small{font-size:8px}.previewOuter{padding:8px;min-height:190px}.desktopPreview{width:100%}.phonePreview{width:min(100%,300px)}.sideColumn{grid-template-columns:1fr}.listPanel{padding:13px}.listPanel .panelHeader{flex-direction:row;align-items:center}.listPanel .panelHeader .secondaryButton{font-size:9px;padding:9px}.postRow{gap:8px}.postRow>img{width:40px;height:40px}.postDetails strong{font-size:9px}.postDetails span{font-size:8px}.postRow select{max-width:92px;padding:6px 3px;font-size:8px}.rowActions{gap:2px}.rowActions button{width:25px;height:27px}.footerNote{flex-direction:column;line-height:1.5}.formGrid{grid-template-columns:1fr 1fr}.modal{padding:16px}.modalActions>*{flex:1}}
+@media(max-width:650px){.page{padding:0}.header{align-items:flex-start;flex-direction:column}.header>.primaryButton{width:100%}.heading h1{font-size:21px}.subheading{font-size:10px;line-height:1.5}.stats{gap:8px}.stats article{padding:12px}.stats article strong{font-size:21px}.stats article small{font-size:8px}.feedPanel{padding:13px}.panelHeader{align-items:flex-start;flex-direction:column}.panelHeader h2{font-size:14px}.viewSwitch{width:100%}.viewSwitch button{flex:1;justify-content:center}.styleSwitch{gap:6px}.styleSwitch button{padding:9px 7px;gap:7px}.styleSwitch strong{font-size:10px}.styleSwitch small{font-size:8px}.previewOuter{padding:8px;min-height:190px}.desktopPreview{width:100%}.phonePreview{width:min(100%,300px)}.sideColumn{grid-template-columns:1fr}.listPanel{padding:13px}.listPanel .panelHeader{flex-direction:row;align-items:center}.listPanel .panelHeader .secondaryButton{font-size:9px;padding:9px}.postRow{gap:8px}.postRow>img{width:40px;height:40px}.postDetails strong{font-size:9px}.postDetails span{font-size:8px}.postRow select{max-width:92px;padding:6px 3px;font-size:8px}.rowActions{gap:2px}.rowActions button{width:25px;height:27px}.footerNote{flex-direction:column;line-height:1.5}.formGrid{grid-template-columns:1fr 1fr}.modal{padding:16px}.modalActions>*{flex:1}}
 
 /* Ini untuk tombol impor banyak foto feed lama. */
 .importRow{display:flex;align-items:center;gap:10px;margin:-4px 0 13px}
@@ -128,3 +128,17 @@
 .bulkImport input{display:none}
 .importRow>span{font-size:8px;color:#9aa4b3}
 @media(max-width:650px){.importRow{align-items:flex-start;flex-direction:column;gap:6px}}
+
+[data-theme="dark"] .page{background:transparent;color:#e6ebf4}
+[data-theme="dark"] .page :is(.stats article,.feedPanel,.aiPanel,.calendarPanel,.listPanel,.desktopPreview,.profileBar,.modal){background:#141d2e;border-color:#2a374c;color:#e6ebf4}
+[data-theme="dark"] .page :is(.previewOuter,.viewSwitch,.scoreTrack,.uploadBox,.uploadBox img){background:#10192a;border-color:#2a374c}
+[data-theme="dark"] .page :is(.heading h1,.stats article strong,.panelHeader h2,.styleSwitch strong,.profileBar strong,.emptyFeed strong,.aiTitle strong,.scoreRow strong,.calendarHeader h3,.monthName,.postDetails strong,.modalHeader h2,.analysisList strong){color:#e6ebf4}
+[data-theme="dark"] .page :is(.backLink,.subheading,.eyebrow,.stats article span,.stats article small,.panelHeader p:not(.eyebrow),.styleSwitch small,.profileBar span,.feedFooter,.feedHint,.aiTitle small,.scoreRow,.aiSummary,.disclaimer,.calendarNote,.weekday,.emptyList,.postDetails span,.footerNote,.fieldLabel,.analysisList ul){color:#a0aec0}
+[data-theme="dark"] .page :is(.styleSwitch button,.monthNav button,.postRow select,.rowActions button,.cancelButton,.fieldLabel input,.fieldLabel select){background:#10192a;border-color:#2a374c;color:#d4dceb}
+[data-theme="dark"] .page :is(.styleSwitch .activeStyle,.emptyFeed button,.bulkImport){background:#1c2b45;border-color:#344d74;color:#a9c5ff}
+[data-theme="dark"] .page :is(.notice,.tipBox){background:#30291c;border-color:#56452a;color:#e9c779}
+[data-theme="dark"] .page .tipBox p{color:#e1c98e}
+[data-theme="dark"] .page :is(.profileBar,.analysisList,.postRow,.feedFooter,.calendarPanel){border-color:#2a374c}
+[data-theme="dark"] .page :is(.feedTile,.emptyFeed){background:#1b273b}
+[data-theme="dark"] .page .phonePreview{border-color:#080d17}
+[data-theme="dark"] .page .previewOuter{border-color:#2a374c}

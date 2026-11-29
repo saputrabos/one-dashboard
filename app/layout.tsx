@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 
 // Ini untuk mengambil font Geist dan Geist Mono dari Google Fonts.
 import { Geist, Geist_Mono } from "next/font/google";
+import ThemeToggle from "./theme-toggle";
 
 // Ini untuk menghubungkan file CSS global ke seluruh aplikasi.
 import "./globals.css";
@@ -54,6 +55,7 @@ export default function RootLayout({
     >
       {/* Ini untuk membuat bagian tubuh halaman website. */}
       <body>
+        <ThemeToggle />
         {/* Ini untuk menampilkan isi halaman, misalnya dashboard dari page.tsx. */}
         {children}
       </body>

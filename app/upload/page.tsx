@@ -4,6 +4,7 @@
 // Ini untuk mengelola halaman upload dan membaca file Excel/CSV.
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import * as XLSX from "xlsx";
 import {
   ArrowLeft,
@@ -232,7 +233,7 @@ export default function UploadPage() {
       localStorage.setItem(STORAGE_DATA, JSON.stringify(data));
       localStorage.setItem(STORAGE_SOURCE, "excel");
 
-      router.push("/");
+      router.push("/dashboard");
     } catch {
       setError("Gagal menyimpan data. Periksa ruang penyimpanan browser.");
     }
@@ -251,7 +252,7 @@ export default function UploadPage() {
       <div className="upload-shell">
         {/* Ini merupakan header halaman upload. */}
         <header className="upload-header">
-          <a href="/" className="upload-brand">
+          <Link href="/dashboard" className="upload-brand">
             <span className="upload-brand-icon">
               <BarChart3 size={22} strokeWidth={2.5} />
             </span>
@@ -260,12 +261,12 @@ export default function UploadPage() {
               <strong>ONE DASHBOARD</strong>
               <small>INSTAGRAM GROWTH INTELLIGENCE</small>
             </span>
-          </a>
+          </Link>
 
-          <a href="/" className="upload-back">
+          <Link href="/dashboard" className="upload-back">
             <ArrowLeft size={16} />
             <span>Kembali</span>
-          </a>
+          </Link>
         </header>
 
         {/* Ini merupakan bagian judul halaman. */}

@@ -1,4 +1,4 @@
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.5-flash-lite";
 const MAX_BODY_BYTES = 5 * 1024 * 1024;
 const MAX_IMAGES = 8;
 const MAX_IMAGE_BASE64_LENGTH = 500_000;
@@ -83,10 +83,19 @@ function validateRequest(value: unknown): AnalysisRequest | null {
 
 function getErrorMessage(status: number) {
   if (status === 429) return "Batas permintaan Gemini tercapai. Tunggu sebentar lalu coba lagi.";
-  if (status === 400 || status === 401 || status === 403) {
-    return "Gemini menolak permintaan. Periksa API key dan konfigurasi Gemini.";
+  if (status === 400) {
+    return "Google Gemini menolak format permintaan (HTTP 400). Periksa payload dan konfigurasi model.";
   }
-  return "Gemini sedang tidak dapat dihubungi. Coba lagi beberapa saat.";
+  if (status === 401 || status === 403) {
+    return `Google Gemini menolak API key atau izinnya (HTTP ${status}). Pastikan key aktif dan berasal dari Google AI Studio.`;
+  }
+  if (status === 404) {
+    return "Google Gemini tidak menemukan model atau resource yang diminta (HTTP 404).";
+  }
+  if (status >= 500) {
+    return `Google Gemini mengalami gangguan layanan (HTTP ${status}). Coba lagi nanti.`;
+  }
+  return `Google Gemini menolak permintaan (HTTP ${status}).`;
 }
 
 export async function POST(request: Request) {
@@ -164,15 +173,18 @@ export async function POST(request: Request) {
               },
               required: ["overallScore", "summary", "recommendation", "imageNotes", "captionIdeas"],
             },
-            temperature: 0.4,
           },
         }),
         cache: "no-store",
         signal: AbortSignal.timeout(60_000),
       },
     );
-  } catch {
-    return Response.json({ error: "Koneksi ke Gemini gagal. Periksa koneksi lalu coba lagi." }, { status: 502 });
+  } catch (error) {
+    const timedOut = error instanceof Error && error.name === "TimeoutError";
+    return Response.json(
+      { error: timedOut ? "Permintaan ke Gemini melewati batas waktu 60 detik." : "Koneksi ke Gemini gagal. Periksa koneksi server lalu coba lagi." },
+      { status: timedOut ? 504 : 502 },
+    );
   }
 
   if (!response.ok) {

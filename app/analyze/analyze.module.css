@@ -436,3 +436,17 @@
     flex-direction: column;
   }
 }
+
+[data-theme="dark"] .page{background:#0c1220;color:#e6ebf4}
+[data-theme="dark"] .header{border-color:#2a374c}
+[data-theme="dark"] .hero h1,[data-theme="dark"] .resultHeading h2,[data-theme="dark"] .profileInfo h3{color:#e6ebf4}
+[data-theme="dark"] .searchForm,[data-theme="dark"] .profileCard,[data-theme="dark"] .mediaCard{background:#141d2e;border-color:#2a374c;color:#e6ebf4}
+[data-theme="dark"] .searchForm input{background:transparent;color:#e6ebf4}
+[data-theme="dark"] .caption,[data-theme="dark"] .mediaStats strong{color:#d4dceb}
+[data-theme="dark"] .stat strong{color:#e6ebf4}
+[data-theme="dark"] .profileInfo p,[data-theme="dark"] .caption{color:#b1bed0}
+[data-theme="dark"] .stats,[data-theme="dark"] .mediaFooter,[data-theme="dark"] .footer{border-color:#2a374c}
+[data-theme="dark"] .mediaType,[data-theme="dark"] .avatarPlaceholder{background:#1c2b45;color:#a9c5ff}
+[data-theme="dark"] .empty{border-color:#344258;color:#a0aec0}
+[data-theme="dark"] .source{background:#17382e;color:#79d6ac}
+[data-theme="dark"] .error{background:#352126;border-color:#5a3038;color:#ffaaaa}

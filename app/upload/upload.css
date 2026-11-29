@@ -636,3 +636,20 @@
     font-size: 8px;
   }
 }
+
+[data-theme="dark"] .upload-page{background:#0c1220;color:#e6ebf4}
+[data-theme="dark"] .upload-header,[data-theme="dark"] .upload-card-footer,[data-theme="dark"] .upload-format-info{border-color:#2a374c}
+[data-theme="dark"] .upload-card,[data-theme="dark"] .upload-format-section{background:#141d2e;border-color:#2a374c}
+[data-theme="dark"] .upload-intro h1,[data-theme="dark"] .upload-card-heading h2,[data-theme="dark"] .upload-empty h3,[data-theme="dark"] .upload-loading h3,[data-theme="dark"] .upload-file-success h3,[data-theme="dark"] .upload-format-heading h2{color:#e6ebf4}
+[data-theme="dark"] .upload-dropzone{background:#10192a;border-color:#344258}
+[data-theme="dark"] .upload-dropzone.is-dragging{background:#1c2b45;border-color:#2563eb}
+[data-theme="dark"] .upload-dropzone.has-file{background:#142a25;border-color:#286b52}
+[data-theme="dark"] .upload-cloud-icon,[data-theme="dark"] .upload-format-heading-icon{background:#1c2b45;color:#a9c5ff}
+[data-theme="dark"] .upload-column{background:#1b273b;border-color:#2a374c;color:#c0cada}
+[data-theme="dark"] .upload-column.required-column{background:#1c2b45;border-color:#344d74;color:#a9c5ff}
+[data-theme="dark"] .upload-secure{background:#17382e;color:#79d6ac}
+[data-theme="dark"] .upload-format-info strong{color:#d4dceb}
+[data-theme="dark"] .upload-file-meta span{background:#17382e;color:#79d6ac}
+[data-theme="dark"] .success-icon{background:#17382e;color:#79d6ac}
+[data-theme="dark"] .upload-error{background:#352126;border-color:#5a3038;color:#ffaaaa}
+[data-theme="dark"] .upload-success-message{background:#17382e;border-color:#286b52;color:#8ce0b7}

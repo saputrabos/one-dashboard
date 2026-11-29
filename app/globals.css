@@ -105,6 +105,47 @@ button, input, select {
   color: #3978ed;
 }
 
+.ig-menu-chevron {
+  margin-left: auto;
+  transition: transform .2s ease;
+}
+
+.ig-menu-chevron.terbuka {
+  transform: rotate(180deg);
+}
+
+.ig-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 0 7px 12px;
+  padding-left: 10px;
+  border-left: 1px solid #e9edf4;
+}
+
+.ig-submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #7b879b;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.ig-submenu-item:hover,
+.ig-submenu-item.aktif {
+  background: #edf3ff;
+  color: #3978ed;
+}
+
 .ig-sidebar-account {
   display: flex;
   align-items: center;
@@ -125,6 +166,12 @@ button, input, select {
   place-items: center;
   font-size: 11px;
   font-weight: 800;
+}
+
+.ig-avatar-photo {
+  display: block;
+  object-fit: cover;
+  border: 2px solid #fff;
 }
 
 .ig-sidebar-account strong {
@@ -771,4 +818,167 @@ button, input, select {
   .ig-topbar-right {
     gap: 7px;
   }
+}
+
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-page: #0c1220;
+  --theme-surface: #141d2e;
+  --theme-surface-raised: #1b273b;
+  --theme-border: #2a374c;
+  --theme-text: #e6ebf4;
+  --theme-muted: #a0aec0;
+  --theme-subtle: #7f8da3;
+  --theme-control: #10192a;
+  --theme-soft: #1c2b45;
+  --theme-soft-text: #a9c5ff;
+}
+
+body {
+  transition: background-color .2s ease, color .2s ease;
+}
+
+[data-theme="dark"] body {
+  background: var(--theme-page);
+  color: var(--theme-text);
+}
+
+.theme-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce3ee;
+  border-radius: 50%;
+  background: #fff;
+  color: #34435d;
+  box-shadow: 0 5px 18px rgba(20, 32, 54, .18);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .theme-toggle {
+  border-color: var(--theme-border);
+  background: var(--theme-surface-raised);
+  color: #f5c96a;
+}
+
+[data-theme="dark"] .ig-sidebar,
+[data-theme="dark"] .ig-demo-status,
+[data-theme="dark"] .ig-language-switch,
+[data-theme="dark"] .ig-filter,
+[data-theme="dark"] .ig-metric-card,
+[data-theme="dark"] .ig-panel,
+[data-theme="dark"] .ig-search,
+[data-theme="dark"] .ig-mobile-menu {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"] .ig-brand-icon,
+[data-theme="dark"] .ig-avatar,
+[data-theme="dark"] .ig-menu-item:hover,
+[data-theme="dark"] .ig-menu-item.aktif,
+[data-theme="dark"] .ig-language-switch button.active,
+[data-theme="dark"] .ig-submenu-item:hover,
+[data-theme="dark"] .ig-submenu-item.aktif,
+[data-theme="dark"] .ig-metric-icon,
+[data-theme="dark"] .ig-simple-rank {
+  background: var(--theme-soft);
+  color: var(--theme-soft-text);
+}
+
+[data-theme="dark"] .ig-menu-item,
+[data-theme="dark"] .ig-menu-label,
+[data-theme="dark"] .ig-brand span,
+[data-theme="dark"] .ig-close-menu,
+[data-theme="dark"] .ig-rank,
+[data-theme="dark"] .ig-sidebar-account span,
+[data-theme="dark"] .ig-topbar p,
+[data-theme="dark"] .ig-section-heading p,
+[data-theme="dark"] .ig-panel-heading p,
+[data-theme="dark"] .ig-filter-left label,
+[data-theme="dark"] .ig-filter-note,
+[data-theme="dark"] .ig-metric-top > span,
+[data-theme="dark"] .ig-metric-caption,
+[data-theme="dark"] .ig-legend span,
+[data-theme="dark"] .ig-interaction-row span,
+[data-theme="dark"] .ig-table th,
+[data-theme="dark"] .ig-table td,
+[data-theme="dark"] .ig-content-info span,
+[data-theme="dark"] .ig-simple-info span,
+[data-theme="dark"] .ig-footer,
+[data-theme="dark"] .ig-demo-status {
+  color: var(--theme-muted);
+}
+
+[data-theme="dark"] .ig-language-switch button {
+  color: var(--theme-muted);
+}
+
+[data-theme="dark"] .ig-sidebar-account,
+[data-theme="dark"] .ig-interaction-row,
+[data-theme="dark"] .ig-table td,
+[data-theme="dark"] .ig-submenu,
+[data-theme="dark"] .ig-simple-content {
+  border-color: var(--theme-border);
+}
+
+[data-theme="dark"] .ig-filter select,
+[data-theme="dark"] .ig-search input {
+  background: var(--theme-control);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"] .ig-table thead {
+  background: var(--theme-surface-raised);
+}
+
+[data-theme="dark"] .ig-content-info strong,
+[data-theme="dark"] .ig-simple-info strong,
+[data-theme="dark"] .ig-topbar h1,
+[data-theme="dark"] .ig-section-heading h2,
+[data-theme="dark"] .ig-panel-heading h2,
+[data-theme="dark"] .ig-metric-card h3,
+[data-theme="dark"] .ig-interaction-total h3,
+[data-theme="dark"] .ig-sidebar-account strong {
+  color: var(--theme-text);
+}
+
+[data-theme="dark"] .ig-rate {
+  background: #12392f;
+  color: #65d8ad;
+}
+
+[data-theme="dark"] .ig-simple-rank.rendah {
+  background: #3a2229;
+  color: #f49b9b;
+}
+
+@media (max-width: 700px) {
+  .ig-route-shell .ig-topbar {
+    flex-wrap: wrap;
+  }
+
+  .ig-route-shell .ig-topbar-right {
+    margin-left: auto;
+  }
+}
+
+[data-theme="dark"] .ig-submenu-item {
+  color: var(--theme-muted);
 }

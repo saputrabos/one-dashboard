@@ -3,9 +3,7 @@
 // Ini untuk mengelola data, pencarian, dan proses unggah ekspor Instagram.
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ChangeEvent } from "react";
-import Link from "next/link";
 import {
-  ArrowLeft,
   Users,
   UserRoundPlus,
   UserMinus,
@@ -19,8 +17,10 @@ import {
   AlertCircle,
   CheckCircle2,
   Trash2,
+  LayoutDashboard,
 } from "lucide-react";
 import styles from "./followers.module.css";
+import DashboardShell from "../dashboard-shell";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
@@ -88,6 +88,7 @@ export default function FollowerIntelligencePage() {
   const [account, setAccount] = useState("");
   const [summary, setSummary] = useState<Summary>(emptySummary);
   const [activeTab, setActiveTab] = useState<Category>("followers");
+  const [activeSidebarItem, setActiveSidebarItem] = useState<string>("overview");
   const [items, setItems] = useState<FollowerItem[]>([]);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [search, setSearch] = useState("");
@@ -276,23 +277,47 @@ export default function FollowerIntelligencePage() {
     new_followers: summary.new_followers,
   };
 
+  function handleSidebarNavigation(key: string) {
+    setActiveSidebarItem(key);
+
+    const selectedTab = tabs.find((tab) => tab.id === key);
+    if (selectedTab) setActiveTab(selectedTab.id);
+
+    const targetId = selectedTab
+      ? "follower-data"
+      : key === "import"
+        ? "follower-import"
+        : key === "history"
+          ? "follower-history"
+          : "follower-summary";
+
+    document.getElementById(targetId)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <div>
-          <Link href="/" className={styles.backLink}>
-            <ArrowLeft size={16} /> Kembali ke Dashboard
-          </Link>
-          <div className={styles.eyebrow}>ACCOUNT INTELLIGENCE</div>
-          <h1>Follower Intelligence</h1>
-          <p>Kenali followers, following, akun yang tidak follow back, dan perubahan pengikut.</p>
-        </div>
+    <DashboardShell
+      activePage="followers"
+      title="Follower Intelligence"
+      description="Kenali followers, following, akun yang tidak follow back, dan perubahan pengikut."
+      followerItems={[
+        { key: "overview", label: "Ringkasan", icon: LayoutDashboard },
+        { key: "import", label: "Impor Data", icon: Upload },
+        ...tabs.map((tab) => ({ key: tab.id, label: tab.label, icon: tab.icon })),
+        { key: "history", label: "Riwayat Snapshot", icon: History },
+      ]}
+      activeFollowerItem={activeSidebarItem}
+      onFollowerItemClick={handleSidebarNavigation}
+      actions={
         <button className={styles.refreshButton} onClick={() => void loadDashboard(account)} disabled={!account || loading}>
           <RefreshCw size={16} /> Perbarui
         </button>
-      </header>
-
-      <section className={styles.importPanel}>
+      }
+    >
+      <div className={styles.page}>
+      <section className={styles.importPanel} id="follower-import">
         <div className={styles.importTitle}>
           <div className={styles.importIcon}><FileArchive size={22} /></div>
           <div>
@@ -339,7 +364,7 @@ export default function FollowerIntelligencePage() {
         </div>
       )}
 
-      <section className={styles.statGrid}>
+      <section className={styles.statGrid} id="follower-summary">
         <article className={styles.statCard}>
           <span><Users size={17} /> Followers</span>
           <strong>{numberFormat(summary.followers)}</strong>
@@ -362,7 +387,7 @@ export default function FollowerIntelligencePage() {
         </article>
       </section>
 
-      <section className={styles.dataPanel}>
+      <section className={styles.dataPanel} id="follower-data">
         <div className={styles.panelHeading}>
           <div>
             <h2>Daftar akun</h2>
@@ -377,7 +402,14 @@ export default function FollowerIntelligencePage() {
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (
-              <button key={tab.id} className={activeTab === tab.id ? styles.activeTab : ""} onClick={() => setActiveTab(tab.id)}>
+              <button
+                key={tab.id}
+                className={activeTab === tab.id ? styles.activeTab : ""}
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  setActiveSidebarItem(tab.id);
+                }}
+              >
                 <Icon size={16} /> {tab.label}
               </button>
             );
@@ -402,7 +434,7 @@ export default function FollowerIntelligencePage() {
         </div>
       </section>
 
-      <section className={styles.historyPanel}>
+      <section className={styles.historyPanel} id="follower-history">
         <div className={styles.panelHeading}>
           <div>
             <h2><History size={19} /> Riwayat Snapshot</h2>
@@ -430,6 +462,7 @@ export default function FollowerIntelligencePage() {
           <div className={styles.emptyState}>Riwayat akan muncul setelah impor pertama.</div>
         )}
       </section>
-    </main>
+      </div>
+    </DashboardShell>
   );
 }

@@ -51,7 +51,7 @@ Buka fitur melalui menu **Content Planner** atau kunjungi http://localhost:3000/
 - Tambahkan konten baru beserta format, tanggal, jam, dan status.
 - Susun ulang grid feed dengan drag & drop di desktop atau tombol panah di HP.
 - Lihat simulasi feed desktop dan mobile.
-- Pilih gaya Organized atau Natural dan minta evaluasi visual, catatan per foto, serta ide caption dari Google Gemini `gemini-2.5-flash`.
+- Pilih gaya Organized atau Natural dan minta evaluasi visual, catatan per foto, serta ide caption dari Google Gemini `gemini-3.5-flash-lite`.
 - Kalender menandai konten terjadwal; tanggal dan jam terjadwal harus di masa depan.
 - Susunan, gaya, dan foto disimpan otomatis di IndexedDB browser. Data lama di localStorage dimigrasikan saat fitur dibuka.
 

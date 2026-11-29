@@ -2,11 +2,9 @@
 
 // Ini untuk membuat halaman Content Planner dan Feed Stylist.
 import { type ChangeEvent, type DragEvent, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import NextImage from "next/image";
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowUp,
   CalendarDays,
   Check,
@@ -28,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import styles from "./content-planner.module.css";
+import DashboardShell from "../dashboard-shell";
 
 type FeedStyle = "organized" | "natural";
 type ViewMode = "desktop" | "mobile";
@@ -552,26 +551,17 @@ export default function ContentPlannerPage() {
   }
 
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.headerLeft}>
-          <Link href="/" className={styles.backLink}>
-            <ArrowLeft size={17} /> Dashboard
-          </Link>
-          <div className={styles.heading}>
-            <div className={styles.headingIcon}><Camera size={23} /></div>
-            <div>
-              <p className={styles.eyebrow}>ONE DASHBOARD / CONTENT STUDIO</p>
-              <h1>Content Planner</h1>
-              <p className={styles.subheading}>Rencanakan postingan dan rapikan tampilan feed Instagram.</p>
-            </div>
-          </div>
-        </div>
+    <DashboardShell
+      activePage="content-planner"
+      title="Content Planner"
+      description="Rencanakan postingan dan rapikan tampilan feed Instagram."
+      actions={
         <button className={styles.primaryButton} onClick={openAddForm}>
           <Plus size={17} /> Tambah konten
         </button>
-      </header>
-
+      }
+    >
+      <div className={styles.page}>
       <section className={styles.stats}>
         <article><span>Total konten</span><strong>{posts.length}</strong><small>Di dalam feed planner</small></article>
         <article><span>Terjadwal</span><strong>{scheduledPosts}</strong><small>Memiliki tanggal posting</small></article>
@@ -687,7 +677,7 @@ export default function ContentPlannerPage() {
                 </div>
               </>
             )}
-            <small className={styles.disclaimer}>Gemini 2.5 Flash mengevaluasi hingga 8 foto per permintaan. Foto dikirim ke Google Gemini untuk dianalisis.</small>
+            <small className={styles.disclaimer}>Gemini 3.5 Flash-Lite mengevaluasi hingga 8 foto per permintaan. Foto dikirim ke Google Gemini untuk dianalisis.</small>
           </section>
 
           <section className={styles.calendarPanel}>
@@ -766,6 +756,7 @@ export default function ContentPlannerPage() {
           </section>
         </div>
       )}
-    </main>
+      </div>
+    </DashboardShell>
   );
 }

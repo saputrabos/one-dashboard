@@ -220,6 +220,36 @@ const handleUsernameLogin = () => {
                 <ArrowRight size={17} />
               </Link>
             </div>
+
+            {/* Opsi 4: Masuk ke dashboard tanpa menghubungkan akun */}
+            <div className={styles.optionCard}>
+              <div className={styles.cardTop}>
+                <div className={`${styles.optionIcon} ${styles.guestIcon}`}>
+                  <BarChart3 size={24} />
+                </div>
+                <span className={styles.optionNumber}>04</span>
+              </div>
+
+              <h3>Masuk tanpa akun</h3>
+              <p>
+                Jelajahi dashboard dengan data contoh tanpa menghubungkan akun
+                Instagram.
+              </p>
+
+              <div className={styles.featureList}>
+                <span><span className={styles.check}>✓</span> Tanpa login</span>
+                <span><span className={styles.check}>✓</span> Data contoh</span>
+                <span><span className={styles.check}>✓</span> Coba semua fitur</span>
+              </div>
+
+              <Link
+                href="/dashboard"
+                className={`${styles.actionButton} ${styles.searchButton}`}
+              >
+                Buka Dashboard
+                <ArrowRight size={17} />
+              </Link>
+            </div>
           </div>
         </section>
 
