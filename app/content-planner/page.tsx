@@ -132,10 +132,14 @@ export default function ContentPlannerPage() {
   const [loaded, setLoaded] = useState(false);
   const [style, setStyle] = useState<FeedStyle>("natural");
   const [view, setView] = useState<ViewMode>("desktop");
-  const [month, setMonth] = useState(() => {
+  // Ini untuk menghindari penggunaan waktu saat prerender dan mismatch hydration.
+  const [month, setMonth] = useState(new Date(2000, 0, 1));
+
+  // Ini untuk mengatur bulan kalender ke bulan saat ini setelah komponen terpasang.
+  useEffect(() => {
     const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), 1);
-  });
+    setMonth(new Date(now.getFullYear(), now.getMonth(), 1));
+  }, []);
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
