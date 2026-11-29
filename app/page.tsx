@@ -818,7 +818,8 @@ export default function Dashboard() {
           <Link href="/content-planner" className="ig-menu-item"> 
             <CalendarDays size={18} />
             <span>Content Planner</span>
-          </Link>\n          <Link href="/followers" className="ig-menu-item">
+          </Link>
+          <Link href="/followers" className="ig-menu-item">
             <Users size={18} />
             <span>Follower Intelligence</span>
           </Link>
