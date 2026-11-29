@@ -815,7 +815,10 @@ export default function Dashboard() {
         <div className="ig-menu-label">{t.menuLabel}</div>
 
         <nav className="ig-menu">
-          <Link href="/content-planner" className="ig-menu-item">\n            <CalendarDays size={18} />\n            <span>Content Planner</span>\n          </Link>\n          <Link href="/followers" className="ig-menu-item">
+          <Link href="/content-planner" className="ig-menu-item"> 
+            <CalendarDays size={18} />
+            <span>Content Planner</span>
+          </Link>\n          <Link href="/followers" className="ig-menu-item">
             <Users size={18} />
             <span>Follower Intelligence</span>
           </Link>
