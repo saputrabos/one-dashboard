@@ -96,6 +96,7 @@
 .postDetails{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
 .postDetails strong{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .postDetails span{font-size:9px;color:#98a3b3}
+.postCaption{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:pre-wrap}
 .postRow select{border:1px solid #e5eaf1;border-radius:7px;padding:7px;background:#fff;color:#526078;font-size:9px}
 .rowActions{display:flex;gap:4px}
 .rowActions button{width:28px;height:28px;border:1px solid #edf0f5;background:#fff;color:#718096;border-radius:6px;display:grid;place-items:center;cursor:pointer}
@@ -114,8 +115,9 @@
 .uploadBox img{width:100%;height:180px;object-fit:contain;background:#f2f4f8}
 .fileName{display:flex;align-items:center;gap:5px;color:#198765;font-size:9px;margin:8px 0}
 .fieldLabel{display:flex;flex-direction:column;gap:6px;color:#65738a;font-size:10px;font-weight:650;margin-top:13px}
-.fieldLabel input,.fieldLabel select{width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#34435d;font-size:11px;outline:none}
-.fieldLabel input:focus,.fieldLabel select:focus{border-color:#8db3ff}
+.fieldLabel input,.fieldLabel select,.fieldLabel textarea{width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#34435d;font:inherit;font-size:11px;outline:none}
+.fieldLabel textarea{min-height:90px;resize:vertical;line-height:1.5}
+.fieldLabel input:focus,.fieldLabel select:focus,.fieldLabel textarea:focus{border-color:#8db3ff}
 .formGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .modalActions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .cancelButton{border:1px solid #e3e8ef;background:#fff;color:#718096;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:650;cursor:pointer}
@@ -137,7 +139,7 @@
 [data-theme="dark"] .page :is(.previewOuter,.viewSwitch,.scoreTrack,.uploadBox,.uploadBox img){background:#10192a;border-color:#2a374c}
 [data-theme="dark"] .page :is(.heading h1,.stats article strong,.panelHeader h2,.styleSwitch strong,.profileBar strong,.emptyFeed strong,.aiTitle strong,.scoreRow strong,.calendarHeader h3,.monthName,.postDetails strong,.modalHeader h2,.analysisList strong){color:#e6ebf4}
 [data-theme="dark"] .page :is(.backLink,.subheading,.eyebrow,.stats article span,.stats article small,.panelHeader p:not(.eyebrow),.styleSwitch small,.profileBar span,.feedFooter,.feedHint,.aiTitle small,.scoreRow,.aiSummary,.disclaimer,.calendarNote,.weekday,.emptyList,.postDetails span,.footerNote,.fieldLabel,.analysisList ul){color:#a0aec0}
-[data-theme="dark"] .page :is(.styleSwitch button,.monthNav button,.postRow select,.rowActions button,.cancelButton,.fieldLabel input,.fieldLabel select){background:#10192a;border-color:#2a374c;color:#d4dceb}
+[data-theme="dark"] .page :is(.styleSwitch button,.monthNav button,.postRow select,.rowActions button,.cancelButton,.fieldLabel input,.fieldLabel select,.fieldLabel textarea){background:#10192a;border-color:#2a374c;color:#d4dceb}
 [data-theme="dark"] .page :is(.styleSwitch .activeStyle,.emptyFeed button,.bulkImport){background:#1c2b45;border-color:#344d74;color:#a9c5ff}
 [data-theme="dark"] .page :is(.notice,.tipBox){background:#30291c;border-color:#56452a;color:#e9c779}
 [data-theme="dark"] .page .tipBox p{color:#e1c98e}

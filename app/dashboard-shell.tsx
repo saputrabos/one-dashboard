@@ -10,11 +10,12 @@ import {
   ChevronDown,
   LayoutDashboard,
   Menu,
+  Sparkles,
   Users,
   X,
 } from "lucide-react";
 
-type DashboardPage = "dashboard" | "content-planner" | "followers" | "analyze" | "upload";
+type DashboardPage = "dashboard" | "content-planner" | "caption-generator" | "followers" | "analyze" | "upload";
 type SidebarItem = { key: string; label: string; icon: typeof Activity };
 
 type DashboardShellProps = {
@@ -46,21 +47,31 @@ export default function DashboardShell({
 }: DashboardShellProps) {
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [expandedMenu, setExpandedMenu] = useState<"summary" | "followers" | null>(
-    activePage === "dashboard" ? "summary" : activePage === "followers" ? "followers" : null,
+  const [expandedMenu, setExpandedMenu] = useState<
+    "summary" | "content-planner" | "followers" | null
+  >(
+    activePage === "dashboard"
+      ? "summary"
+      : activePage === "followers"
+        ? "followers"
+        : activePage === "content-planner" || activePage === "caption-generator"
+          ? "content-planner"
+          : null,
   );
 
-  function openMenu(menu: "summary" | "followers", href: string) {
-    setSidebarOpen(false);
-
-    if (
+  function openMenu(menu: "summary" | "content-planner" | "followers", href: string) {
+    const isCurrentPage =
       (menu === "summary" && activePage === "dashboard") ||
-      (menu === "followers" && activePage === "followers")
-    ) {
+      (menu === "content-planner" &&
+        (activePage === "content-planner" || activePage === "caption-generator")) ||
+      (menu === "followers" && activePage === "followers");
+
+    if (isCurrentPage) {
       setExpandedMenu((current) => current === menu ? null : menu);
       return;
     }
 
+    setSidebarOpen(false);
     setExpandedMenu(menu);
     router.push(href);
   }
@@ -125,18 +136,43 @@ export default function DashboardShell({
             </div>
           )}
 
-          <Link
-            href="/content-planner"
-            className={`ig-menu-item ${activePage === "content-planner" ? "aktif" : ""}`}
-            aria-current={activePage === "content-planner" ? "page" : undefined}
-            onClick={() => {
-              setExpandedMenu(null);
-              setSidebarOpen(false);
-            }}
+          <button
+            type="button"
+            className={`ig-menu-item ${
+              activePage === "content-planner" || activePage === "caption-generator" ? "aktif" : ""
+            }`}
+            aria-expanded={expandedMenu === "content-planner"}
+            onClick={() => openMenu("content-planner", "/content-planner")}
           >
             <CalendarDays size={18} />
             <span>Content Planner</span>
-          </Link>
+            <ChevronDown
+              className={expandedMenu === "content-planner" ? "ig-menu-chevron terbuka" : "ig-menu-chevron"}
+              size={15}
+            />
+          </button>
+          {expandedMenu === "content-planner" && (
+            <div className="ig-submenu">
+              <Link
+                href="/content-planner"
+                className={`ig-submenu-item ${activePage === "content-planner" ? "aktif" : ""}`}
+                aria-current={activePage === "content-planner" ? "page" : undefined}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <CalendarDays size={16} />
+                <span>Content Planner</span>
+              </Link>
+              <Link
+                href="/content-planner/caption-generator"
+                className={`ig-submenu-item ${activePage === "caption-generator" ? "aktif" : ""}`}
+                aria-current={activePage === "caption-generator" ? "page" : undefined}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <Sparkles size={16} />
+                <span>Caption & Hashtag Generator</span>
+              </Link>
+            </div>
+          )}
 
           <button
             type="button"

@@ -125,6 +125,7 @@ button, input, select {
 
 .ig-submenu-item {
   display: flex;
+  text-decoration: none;
   align-items: center;
   gap: 8px;
   width: 100%;

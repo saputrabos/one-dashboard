@@ -35,6 +35,7 @@ type PostStatus = "draft" | "scheduled" | "published";
 type PlannerPost = {
   id: string;
   title: string;
+  caption?: string;
   image: string;
   date: string;
   time: string;
@@ -132,6 +133,7 @@ function isPlannerPost(value: unknown): value is PlannerPost {
   return (
     typeof post.id === "string" &&
     typeof post.title === "string" &&
+    (post.caption === undefined || typeof post.caption === "string") &&
     typeof post.image === "string" &&
     typeof post.date === "string" &&
     typeof post.time === "string" &&
@@ -212,6 +214,7 @@ export default function ContentPlannerPage() {
   const [showForm, setShowForm] = useState(false);
   const [editingPostId, setEditingPostId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
+  const [caption, setCaption] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("19:00");
   const [format, setFormat] = useState<PlannerPost["format"]>("Foto");
@@ -317,6 +320,7 @@ export default function ContentPlannerPage() {
   function openAddForm() {
     setEditingPostId(null);
     setTitle("");
+    setCaption("");
     setDate("");
     setTime("19:00");
     setFormat("Foto");
@@ -329,6 +333,7 @@ export default function ContentPlannerPage() {
   function openEditForm(post: PlannerPost) {
     setEditingPostId(post.id);
     setTitle(post.title);
+    setCaption(post.caption ?? "");
     setDate(post.date);
     setTime(post.time);
     setFormat(post.format);
@@ -436,6 +441,7 @@ export default function ContentPlannerPage() {
     const nextPost: PlannerPost = {
       id: editingPostId ?? buatId(),
       title: title.trim(),
+      caption: caption.trim(),
       image,
       date,
       time,
@@ -449,6 +455,7 @@ export default function ContentPlannerPage() {
     );
     setAnalysis(null);
     setTitle("");
+    setCaption("");
     setDate("");
     setTime("19:00");
     setFormat("Foto");
@@ -732,7 +739,11 @@ export default function ContentPlannerPage() {
             {posts.map((post, index) => (
               <article className={styles.postRow} key={post.id}>
                 <NextImage src={post.image} alt={post.title} width={100} height={100} unoptimized/>
-                <div className={styles.postDetails}><strong>{post.title}</strong><span>{post.format} · {formatTanggal(post.date)} {post.date ? "· " + post.time : ""}</span></div>
+                <div className={styles.postDetails}>
+                  <strong>{post.title}</strong>
+                  <span>{post.format} · {formatTanggal(post.date)} {post.date ? "· " + post.time : ""}</span>
+                  {post.caption && <span className={styles.postCaption}>{post.caption}</span>}
+                </div>
                 <select value={post.status} onChange={(event) => ubahStatus(post.id, event.target.value as PostStatus)} aria-label={"Status " + post.title}>
                   <option value="draft">Draft</option><option value="scheduled">Terjadwal</option><option value="published">Published</option>
                 </select>
@@ -763,6 +774,9 @@ export default function ContentPlannerPage() {
             </label>
             {imageName && <p className={styles.fileName}><Check size={14}/>{imageName}</p>}
             <label className={styles.fieldLabel}>Judul / catatan konten<input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Contoh: Produk terbaru bulan ini"/></label>
+            <label className={styles.fieldLabel}>Caption
+              <textarea value={caption} onChange={(event) => setCaption(event.target.value)} maxLength={2200} rows={4} placeholder="Tulis caption untuk postingan ini (opsional)"/>
+            </label>
             <div className={styles.formGrid}>
               <label className={styles.fieldLabel}>Format<select value={format} onChange={(event) => setFormat(event.target.value as PlannerPost["format"])}><option>Foto</option><option>Carousel</option><option>Reels</option></select></label>
               <label className={styles.fieldLabel}>Status<select value={status} onChange={(event) => setStatus(event.target.value as PostStatus)}><option value="draft">Draft</option><option value="scheduled">Terjadwal</option><option value="published">Published</option></select></label>
