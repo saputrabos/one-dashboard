@@ -43,6 +43,32 @@ Data snapshot disimpan dalam SQLite pada `backend/followers.db`. File database l
 
 Koneksi **Login dengan Meta** yang sudah ada adalah koneksi akun Instagram profesional, bukan autentikasi pengguna untuk masuk ke One Dashboard. Autentikasi pengguna aplikasi dan pembatasan akses per pengguna perlu dibuat terpisah sebelum aplikasi dipublikasikan untuk banyak pengguna.
 
+## Dashboard akun Instagram sendiri
+
+Setelah login Meta berhasil, dashboard memeriksa sesi melalui
+`GET /api/auth/meta/status` dan mengambil konten akun melalui
+`GET /api/instagram/me/content`. Keduanya dipanggil dengan cookie sesi
+(`credentials: include`); token Meta tidak dikirim ke browser.
+
+Endpoint konten adalah bagian API backend yang perlu disiapkan untuk koneksi
+Instagram Anda. Dashboard mengharapkan JSON berbentuk
+`{ "data": [{ "id", "title", "type", "reach", "impressions", "likes",
+"comments", "shares", "saves", "non_followers", "profile_visits", "follows",
+"days_ago" }] }`, mengikuti filter `period`, `content_type`, dan `search`.
+Jangan mengembalikan data contoh dari endpoint ini untuk sesi yang belum
+terautentikasi.
+
+Pilihan **Masuk tanpa akun** membuka dashboard kosong dengan metrik bernilai
+0. Dashboard tidak mengambil konten Instagram tanpa sesi yang terhubung.
+
+Untuk memakai alamat backend atau path endpoint yang berbeda, atur
+`NEXT_PUBLIC_API_URL` dan `NEXT_PUBLIC_INSTAGRAM_CONTENT_PATH` pada
+`.env.local`, lalu mulai ulang frontend. Variabel `NEXT_PUBLIC_` hanya untuk
+alamat publik, bukan untuk menyimpan App Secret atau access token. Simpan
+konfigurasi rahasia Meta di `backend/.env`. Untuk pengembangan lokal, gunakan
+host `localhost` secara konsisten pada URL frontend, API, dan Meta callback
+agar cookie sesi `SameSite=Lax` dapat dikirim kembali ke backend.
+
 ## Content Planner & Feed Stylist
 
 Buka fitur melalui menu **Content Planner** atau kunjungi http://localhost:3000/content-planner.

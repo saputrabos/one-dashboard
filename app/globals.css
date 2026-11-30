@@ -246,6 +246,10 @@ button, input, select {
   background: #19b98b;
 }
 
+.ig-demo-status.ig-status-disconnected i {
+  background: #98a2b3;
+}
+
 .ig-language-switch {
   display: inline-flex;
   align-items: center;

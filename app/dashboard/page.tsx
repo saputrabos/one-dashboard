@@ -45,6 +45,7 @@ type Language = "id" | "en";
 // Ini untuk menentukan jenis konten Instagram.
 type ContentType = "Reels" | "Carousel" | "Foto";
 type ContentFilter = "Semua" | ContentType;
+type MetaConnectionState = "loading" | "connected" | "disconnected" | "error";
 
 // Ini untuk menentukan daftar menu analisis.
 type MenuKey =
@@ -111,7 +112,6 @@ const translations = {
       "Perbandingan Pertumbuhan Konten",
     ],
     description: "Pantau dan analisis performa konten Instagram Anda.",
-    demo: "Data Contoh",
     period: "Periode Analisis",
     periods: ["7 Hari Terakhir", "30 Hari Terakhir", "90 Hari Terakhir"],
     types: ["Semua Konten", "Reels", "Carousel", "Foto"],
@@ -203,7 +203,6 @@ const translations = {
       "Content Growth Comparison",
     ],
     description: "Monitor and analyze your Instagram content performance.",
-    demo: "Demo Data",
     period: "Analytics Period",
     periods: ["Last 7 Days", "Last 30 Days", "Last 90 Days"],
     types: ["All Content", "Reels", "Carousel", "Photo"],
@@ -300,7 +299,9 @@ const languageOptions: Language[] = ["id", "en"];
 
 // Ini untuk menentukan alamat backend FastAPI.
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const INSTAGRAM_CONTENT_PATH =
+  process.env.NEXT_PUBLIC_INSTAGRAM_CONTENT_PATH || "/api/instagram/me/content";
 
 // Ini untuk menyediakan gambar cadangan karena API belum mengirim URL gambar.
 const gambarCadangan = [
@@ -390,6 +391,59 @@ export default function Dashboard() {
   const [kontenTersaring, setKontenTersaring] = useState<Content[]>([]);
   const [sedangMemuat, setSedangMemuat] = useState(true);
   const [apiError, setApiError] = useState("");
+  const [connectionState, setConnectionState] =
+    useState<MetaConnectionState>("loading");
+  const [instagramUsername, setInstagramUsername] = useState("");
+  const [dataSource, setDataSource] = useState<"instagram" | "upload">("instagram");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function checkMetaConnection() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/auth/meta/status`, {
+          credentials: "include",
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Backend merespons dengan status ${response.status}`);
+        }
+
+        const result = (await response.json()) as {
+          connected?: unknown;
+          account?: { username?: unknown } | null;
+        };
+
+        if (typeof result.connected !== "boolean") {
+          throw new Error("Respons status koneksi Meta tidak valid.");
+        }
+
+        if (result.connected) {
+          setInstagramUsername(
+            typeof result.account?.username === "string"
+              ? result.account.username
+              : ""
+          );
+          setConnectionState("connected");
+        } else {
+          setInstagramUsername("");
+          setConnectionState("disconnected");
+        }
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+
+        setConnectionState("error");
+      }
+    }
+
+    checkMetaConnection();
+
+    return () => controller.abort();
+  }, []);
 
   // Ini untuk mengambil bahasa yang sebelumnya dipilih pengguna.
   useEffect(() => {
@@ -431,8 +485,11 @@ export default function Dashboard() {
         const uploadedRaw = localStorage.getItem(
           "one-dashboard-uploaded-data"
         );
+        const guestMode =
+          new URLSearchParams(window.location.search).get("mode") === "guest";
 
-        if (uploadedRaw) {
+        if (uploadedRaw && !guestMode) {
+          setDataSource("upload");
           const uploadedData = JSON.parse(uploadedRaw) as Record<
             string,
             unknown
@@ -460,7 +517,14 @@ export default function Dashboard() {
           return;
         }
 
-        // Ini untuk mengambil data demo dari FastAPI jika belum ada upload.
+        setDataSource("instagram");
+        if (guestMode || connectionState !== "connected") {
+          setKontenTersaring([]);
+          setSedangMemuat(!guestMode && connectionState === "loading");
+          return;
+        }
+
+        // Data akun sendiri hanya diambil setelah sesi Meta dikonfirmasi backend.
         const params = new URLSearchParams({
           period: String(periode),
           content_type:
@@ -469,10 +533,11 @@ export default function Dashboard() {
         });
 
         const response = await fetch(
-          `${API_BASE_URL}/api/analytics/content?${params.toString()}`,
+          `${API_BASE_URL}${INSTAGRAM_CONTENT_PATH}?${params.toString()}`,
           {
             signal: controller.signal,
             cache: "no-store",
+            credentials: "include",
           }
         );
 
@@ -483,9 +548,11 @@ export default function Dashboard() {
         }
 
         const hasil = await response.json();
-        const daftar = Array.isArray(hasil.data) ? hasil.data : [];
+        if (!Array.isArray(hasil.data)) {
+          throw new Error("Format data konten Instagram dari API tidak valid.");
+        }
 
-        setKontenTersaring(daftar.map(ubahDataApi));
+        setKontenTersaring(hasil.data.map(ubahDataApi));
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") {
           return;
@@ -493,7 +560,7 @@ export default function Dashboard() {
 
         setKontenTersaring([]);
         setApiError(
-          "Tidak dapat mengambil data. Periksa file upload atau koneksi FastAPI."
+          "Tidak dapat mengambil data akun. Periksa endpoint API Instagram dan koneksi backend."
         );
       } finally {
         if (!controller.signal.aborted) {
@@ -505,7 +572,7 @@ export default function Dashboard() {
     ambilKonten();
 
     return () => controller.abort();
-  }, [periode, jenisKonten, pencarian]);
+  }, [periode, jenisKonten, pencarian, connectionState]);
 
 
   // Ini untuk menghitung total statistik dari konten yang sudah disaring.
@@ -787,6 +854,13 @@ export default function Dashboard() {
         icon: item.icon,
       }))}
       activeSummaryItem={menuAktif}
+      accountName={
+        instagramUsername
+          ? `@${instagramUsername}`
+          : connectionState === "connected"
+            ? "Instagram terhubung"
+            : "Belum terhubung"
+      }
       onSummaryItemClick={(key) => {
         const selected = menuItems.find((item) => item.key === key);
         if (selected) setMenuAktif(selected.key);
@@ -811,8 +885,21 @@ export default function Dashboard() {
             ))}
           </div>
 
-          <span className="ig-demo-status">
-            <i /> {t.demo}
+          <span
+            className={`ig-demo-status ${
+              connectionState === "connected" || dataSource === "upload"
+                ? "ig-status-connected"
+                : "ig-status-disconnected"
+            }`}
+          >
+            <i />
+            {dataSource === "upload"
+              ? language === "id" ? "Data Upload" : "Uploaded Data"
+              : connectionState === "connected"
+                ? instagramUsername
+                  ? `Instagram @${instagramUsername}`
+                  : language === "id" ? "Instagram Terhubung" : "Instagram Connected"
+                : language === "id" ? "Belum Terhubung" : "Not Connected"}
           </span>
         </>
       }

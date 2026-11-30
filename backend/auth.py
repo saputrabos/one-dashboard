@@ -24,7 +24,7 @@ FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
 GRAPH_VERSION = os.getenv("META_GRAPH_VERSION", "v25.0")
 REDIRECT_URI = os.getenv(
     "META_REDIRECT_URI",
-    "http://127.0.0.1:8000/api/auth/meta/callback",
+    "http://localhost:8000/api/auth/meta/callback",
 )
 
 
@@ -166,10 +166,7 @@ def meta_callback(
         session_id = secrets.token_urlsafe(32)
         USER_SESSIONS[session_id] = connected_page
 
-        response = RedirectResponse(
-            f"{FRONTEND_URL}/login?meta=connected",
-            status_code=302,
-        )
+        response = RedirectResponse(f"{FRONTEND_URL}/dashboard", status_code=302)
         response.set_cookie(
             key="one_dashboard_session",
             value=session_id,

@@ -23,6 +23,7 @@ type DashboardShellProps = {
   activePage: DashboardPage;
   title: string;
   description: string;
+  accountName?: string;
   actions?: ReactNode;
   summaryItems?: SidebarItem[];
   activeSummaryItem?: string;
@@ -37,6 +38,7 @@ export default function DashboardShell({
   activePage,
   title,
   description,
+  accountName = "Akun Instagram",
   actions,
   summaryItems = [],
   activeSummaryItem,
@@ -221,7 +223,7 @@ export default function DashboardShell({
           <div className="ig-avatar">FS</div>
           <div>
             <strong>Akun Instagram</strong>
-            <span>@namaakun</span>
+            <span>{accountName}</span>
           </div>
         </div>
       </aside>

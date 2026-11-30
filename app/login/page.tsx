@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -14,13 +13,15 @@ import {
 } from "lucide-react";
 import styles from "./login.module.css";
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 export default function LoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [metaMessage, setMetaMessage] = useState("");
   const [metaAccount, setMetaAccount] = useState("");
 
-  // Ini untuk membaca status koneksi Meta setelah pengguna kembali dari halaman OAuth.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const metaStatus = params.get("meta");
@@ -39,11 +40,17 @@ export default function LoginPage() {
       window.history.replaceState({}, "", "/login");
     }
 
-    // Ini untuk mengambil informasi akun yang sudah terhubung tanpa meminta token ke frontend.
-    fetch("http://127.0.0.1:8000/api/auth/meta/status", {
+    fetch(`${API_BASE_URL}/api/auth/meta/status`, {
       credentials: "include",
+      cache: "no-store",
     })
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Backend merespons dengan status ${response.status}`);
+        }
+
+        return response.json();
+      })
       .then((data) => {
         if (data.connected && data.account?.username) {
           setMetaAccount("@" + data.account.username);
@@ -54,24 +61,27 @@ export default function LoginPage() {
       });
   }, []);
 
-  // Ini untuk memulai proses OAuth Login dengan Meta melalui backend.
   const handleMetaLogin = () => {
-    window.location.href = "http://127.0.0.1:8000/api/auth/meta/login";
+    if (metaAccount) {
+      router.push("/dashboard");
+      return;
+    }
+
+    window.location.href = `${API_BASE_URL}/api/auth/meta/login`;
   };
 
-// Ini untuk mengarahkan username ke halaman analisis kompetitor.
-const handleUsernameLogin = () => {
-  const cleanUsername = username.trim().replace(/^@/, "");
+  const handleUsernameLogin = () => {
+    const cleanUsername = username.trim().replace(/^@/, "");
 
-  if (!cleanUsername) {
-    alert("Masukkan username Instagram terlebih dahulu.");
-    return;
-  }
+    if (!cleanUsername) {
+      alert("Masukkan username Instagram terlebih dahulu.");
+      return;
+    }
 
-  router.push(
-    `/analyze?username=${encodeURIComponent(cleanUsername)}`
-  );
-};
+    router.push(
+      `/analyze?username=${encodeURIComponent(cleanUsername)}`
+    );
+  };
 
   return (
     <main className={styles.page}>
@@ -115,7 +125,6 @@ const handleUsernameLogin = () => {
           </div>
 
           <div className={styles.options}>
-            {/* Opsi 1: Login akun Instagram sendiri melalui Meta */}
             <div className={styles.optionCard}>
               <div className={styles.cardTop}>
                 <div className={`${styles.optionIcon} ${styles.instagramIcon}`}>
@@ -144,12 +153,11 @@ const handleUsernameLogin = () => {
                 onClick={handleMetaLogin}
               >
                 <LockKeyhole size={17} />
-                {metaAccount ? "Hubungkan Ulang Meta" : "Login dengan Meta"}
+                {metaAccount ? "Buka Dashboard" : "Login dengan Meta"}
                 <ArrowRight size={17} />
               </button>
             </div>
 
-            {/* Opsi 2: Masukkan username akun Instagram publik */}
             <div className={styles.optionCard}>
               <div className={styles.cardTop}>
                 <div className={`${styles.optionIcon} ${styles.searchIcon}`}>
@@ -191,7 +199,6 @@ const handleUsernameLogin = () => {
               </button>
             </div>
 
-            {/* Opsi 3: Menggunakan halaman upload yang sudah dibuat */}
             <div className={styles.optionCard}>
               <div className={styles.cardTop}>
                 <div className={`${styles.optionIcon} ${styles.excelIcon}`}>
@@ -221,7 +228,6 @@ const handleUsernameLogin = () => {
               </Link>
             </div>
 
-            {/* Opsi 4: Masuk ke dashboard tanpa menghubungkan akun */}
             <div className={styles.optionCard}>
               <div className={styles.cardTop}>
                 <div className={`${styles.optionIcon} ${styles.guestIcon}`}>
@@ -243,7 +249,7 @@ const handleUsernameLogin = () => {
               </div>
 
               <Link
-                href="/dashboard"
+                href="/dashboard?mode=guest"
                 className={`${styles.actionButton} ${styles.searchButton}`}
               >
                 Buka Dashboard
